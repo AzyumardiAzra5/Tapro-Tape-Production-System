@@ -1,0 +1,101 @@
+==============================================================
+TAPRO - Tape Production System  (Paket Distribusi Tahap 3)
+==============================================================
+Aplikasi desktop pencatatan pembelian bahan, produksi, stok,
+dan penjualan usaha Harum Sari "Tape Ketan Asli Cibeureum",
+Kuningan.
+
+Pembuat       : Azyumardi Azra Mirfah
+NIM           : 20250810046
+Mata kuliah   : Pemrograman Desktop (TINFCW242108)
+Dosen         : Rio Andriyat Krisdiawan, S.Kom., M.Kom.
+Program studi : S1 Teknik Informatika, Universitas Kuningan
+Repositori    : https://github.com/AzyumardiAzra5/Tapro-Tape-Production-System
+
+
+1. ISI PAKET
+------------
+  tapro-1.0.0.jar          Aplikasi (semua pustaka sudah tertanam di dalamnya)
+  jalankan_tapro.bat       Pintasan untuk menjalankan aplikasi (klik dua kali)
+  config.properties.example  Contoh pengaturan koneksi basis data
+  tapro_tahap2.sql         Basis data lengkap (wajib diimpor)
+  tapro_demo.sql           Data demo untuk presentasi (opsional)
+  BACA_SAYA.txt            Berkas ini
+  laporan\                 Contoh hasil ekspor laporan (PDF)
+
+
+2. YANG DIBUTUHKAN
+------------------
+  a. Windows 10 atau lebih baru
+  b. Java 17 atau lebih baru (JRE atau JDK)
+       Cek dengan membuka Command Prompt lalu ketik:  java -version
+       Jika belum ada, unduh dari https://adoptium.net lalu pasang.
+  c. MySQL atau MariaDB. Cara termudah: pasang XAMPP
+       (https://www.apachefriends.org), lalu tekan Start pada "MySQL".
+
+
+3. LANGKAH PEMASANGAN
+---------------------
+  1) Nyalakan MySQL di XAMPP sampai statusnya hijau (Running).
+  2) Buka  http://localhost/phpmyadmin  di browser.
+  3) Klik ikon rumah (Home) di kiri atas agar berada di tingkat server,
+     lalu klik tab "Import".
+  4) Pilih berkas  tapro_tahap2.sql  lalu klik "Import" di bagian bawah.
+     (Berkas ini membuat basis data db_tapro beserta isinya.)
+  5) Salin  config.properties.example  menjadi  config.properties
+     (jalankan_tapro.bat melakukannya otomatis bila belum ada).
+  6) Buka config.properties dengan Notepad. Pada pemasangan XAMPP
+     standar, isinya sudah benar:
+         db.user=root
+         db.password=
+     Ubah hanya jika MySQL Anda memakai pengguna atau sandi lain.
+     Berkas ini berada DI LUAR aplikasi, jadi dapat diubah tanpa
+     memasang ulang.
+  7) Klik dua kali  jalankan_tapro.bat
+     (atau buka Command Prompt di folder ini lalu ketik:
+      java -jar tapro-1.0.0.jar)
+
+
+4. AKUN UNTUK MASUK (khusus pengujian dan presentasi)
+-----------------------------------------------------
+  Peran            Username   Sandi
+  Owner            owner      owner123
+  Admin IT         admin      admin123
+  Petugas/Kasir    petugas    petugas123
+  (akun petugas2 sengaja dinonaktifkan untuk menguji penolakan masuk)
+
+  Ganti sandi ini sebelum aplikasi dipakai sungguhan.
+
+
+5. DATA DEMO (OPSIONAL)
+-----------------------
+  Untuk presentasi, impor  tapro_demo.sql  SETELAH tapro_tahap2.sql
+  dengan cara yang sama seperti langkah 3 (pilih berkas lalu Import).
+  Isinya transaksi simulasi 90 hari terakhir.
+
+  Catatan sumber data:
+  - Data master produk (nama, kategori, harga jual) berasal dari mitra.
+  - Data penjualan, pembelian, produksi, dan pemasok adalah data
+    SIMULASI karena mitra tidak bersedia membagikannya (alasan
+    kerahasiaan dan privasi usaha). Bukan catatan resmi mitra.
+
+
+6. JIKA ADA MASALAH
+-------------------
+  "Java belum terpasang" / "java is not recognized"
+      -> Pasang Java 17 atau lebih baru (lihat bagian 2b), lalu buka
+         ulang Command Prompt.
+  "Communications link failure" / tidak bisa terhubung ke basis data
+      -> MySQL di XAMPP belum Running. Klik Start, lalu coba lagi.
+  "Access denied for user"
+      -> User atau sandi di config.properties tidak sesuai dengan MySQL.
+  "Unknown database 'db_tapro'"
+      -> tapro_tahap2.sql belum diimpor (ulangi langkah 3 dan 4).
+  Pesan "WARNING ... isStretchWithOverflow is deprecated" di konsol
+      -> Hanya peringatan versi pustaka laporan. Aman diabaikan.
+
+
+7. MENJALANKAN ULANG DARI AWAL
+------------------------------
+  Impor ulang tapro_tahap2.sql (langkah 3 dan 4). Berkas itu menghapus
+  dan membuat ulang db_tapro, sehingga semua data kembali ke keadaan awal.

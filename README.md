@@ -4,6 +4,15 @@ Aplikasi desktop (Java Swing + MySQL/MariaDB) untuk mencatat pembelian bahan bak
 usaha Harum Sari "Tape Ketan Asli Cibeureum", Kuningan.
 Proyek mata kuliah Pemrograman Desktop (TINFCW242108), Universitas Kuningan. **Pengumpulan Tahap 2: Implementasi Aplikasi.**
 
+
+| | |
+|---|---|
+| Pembuat | Azyumardi Azra Mirfah (NIM 20250810046) |
+| Mata kuliah | Pemrograman Desktop (TINFCW242108) |
+| Dosen pengampu | Rio Andriyat Krisdiawan, S.Kom., M.Kom. |
+| Program studi | S1 Teknik Informatika, Universitas Kuningan |
+| Periode | 2026 Ganjil (Tahap 3: Pelaporan dan Produk Akhir) |
+
 ## Status modul (Tahap 2)
 | Modul | Status |
 |---|---|
@@ -38,7 +47,7 @@ transaksi bisnis; akun terakhir Admin IT tidak dapat dinonaktifkan/dihapus.
 ## Sumber data
 | Data | Sumber |
 |---|---|
-| Data master produk (nama produk, kategori, harga jual) | **Dari mitra** (wawancara dengan Bapak Jaenudin, 21 Oktober 2026) |
+| Data master produk (nama produk, kategori, harga jual) | **Dari mitra** (wawancara dengan pemilik usaha, 21 Oktober 2026) |
 | Data transaksi (penjualan, pembelian bahan, produksi, produk rusak) | **Simulasi**, disusun mengikuti pola usaha mitra |
 | Data pemasok, nama pembeli, dan akun pengguna | **Simulasi** (contoh untuk pengujian dan presentasi) |
 
@@ -99,7 +108,7 @@ tapro/
     |   |-- ui/                     Tema, ikon, komponen tampilan bersama
     |   `-- report/                 LaporanJasper (pengisi dan pengekspor laporan)
     |-- main/resources/             img/, fonts/, laporan/*.jrxml
-    `-- test/java/com/tapro/        UjiFungsiMandiri (102 skenario), UjiLaporanJasper (17 skenario), UjiTampilan
+    `-- test/java/com/tapro/        UjiFungsiMandiri (102 skenario), UjiLaporanJasper (18 skenario), UjiTampilan
 ```
 
 ## Teknologi
@@ -114,8 +123,15 @@ lalu jalankan `App.java`. **VS Code:** pasang JDK 17+ dan *Extension Pack for Ja
 2. Salin `config.properties.example` menjadi `config.properties`, lalu sesuaikan alamat, user, dan sandi MySQL.
 3. Jalankan `App.java`, lalu masuk dengan salah satu akun awal di atas.
 
+## Paket distribusi (siap pakai tanpa IDE)
+Paket `Tapro_Distribusi` berisi `tapro-1.0.0.jar`, `jalankan_tapro.bat`, `BACA_SAYA.txt`, `config.properties.example`,
+`tapro_tahap2.sql`, `tapro_demo.sql`, dan contoh hasil ekspor laporan (PDF). Cara pemasangan lengkap ada di `BACA_SAYA.txt`.
+Singkatnya: pasang Java 17+ dan XAMPP, impor `tapro_tahap2.sql`, lalu klik dua kali `jalankan_tapro.bat`.
+Pengaturan koneksi ada di `config.properties` di luar JAR sehingga dapat diubah tanpa kompilasi ulang. Paket ini sudah
+diuji pada komputer lain selain komputer pengembangan.
+
 ## Uji fungsi mandiri
-Setelah mengimpor `sql/tapro_tahap2.sql`, jalankan `UjiFungsiMandiri` (102 skenario) dan `UjiLaporanJasper` (17 skenario).
+Setelah mengimpor `sql/tapro_tahap2.sql`, jalankan `UjiFungsiMandiri` (102 skenario) dan `UjiLaporanJasper` (18 skenario).
 Setiap skenario dicetak LULUS atau GAGAL, dan baris terakhir berisi ringkasan jumlah LULUS dan GAGAL.
 Pengujian membersihkan data yang dibuatnya sendiri.
 

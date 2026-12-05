@@ -1,13 +1,13 @@
 -- =====================================================================
--- TAPRO - Data Demo (data contoh yang realistis untuk presentasi)
+-- TAPRO
 -- Impor SETELAH tapro_tahap2.sql. Aman diimpor ulang kapan saja.
 --
 -- Isi: 90 hari transaksi terakhir (tanggal RELATIF terhadap hari impor),
 --      penjualan harian ramai di akhir pekan, dua petugas aktif (Rina dan Ade)
 --      yang mencatat bergantian, pembelian dan produksi yang konsisten dengan stok
 --      (stok tidak pernah minus), produk rusak, serta jejak login.
--- Catatan: seluruh transaksi di berkas ini adalah DATA CONTOH hasil simulasi,
---          bukan catatan resmi mitra. Ganti dengan data asli mitra bila tersedia.
+-- Catatan: seluruh transaksi di berkas ini adalah data simulasi;
+--          data master produk bersumber dari mitra.
 -- =====================================================================
 USE db_tapro;
 
