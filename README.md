@@ -1,6 +1,6 @@
 # TAPRO - Tape Production System
 
-Aplikasi desktop (Java Swing + MySQL) untuk mencatat pembelian bahan baku, produksi, persediaan, dan penjualan
+Aplikasi desktop (Java Swing + MySQL/MariaDB) untuk mencatat pembelian bahan baku, produksi, persediaan, dan penjualan
 usaha Harum Sari "Tape Ketan Asli Cibeureum", Kuningan.
 Proyek mata kuliah Pemrograman Desktop (TINFCW242108), Universitas Kuningan. **Pengumpulan Tahap 2: Implementasi Aplikasi.**
 
@@ -35,21 +35,33 @@ Aturan ini didefinisikan di satu tempat (`auth/Izin.java`) dan diperiksa **di DA
 dengan menyembunyikan menu. Petugas hanya dapat melihat/mengubah transaksi miliknya; Admin IT tidak dapat menyentuh
 transaksi bisnis; akun terakhir Admin IT tidak dapat dinonaktifkan/dihapus.
 
+## Sumber data
+| Data | Sumber |
+|---|---|
+| Data master produk (nama produk, kategori, harga jual) | **Dari mitra** (wawancara dengan Bapak Jaenudin, 21 Oktober 2026) |
+| Data transaksi (penjualan, pembelian bahan, produksi, produk rusak) | **Simulasi**, disusun mengikuti pola usaha mitra |
+| Data pemasok, nama pembeli, dan akun pengguna | **Simulasi** (contoh untuk pengujian dan presentasi) |
+
+Data transaksi dan pemasok tidak diperoleh dari mitra karena mitra tidak bersedia membagikannya dengan alasan kerahasiaan
+dan privasi usaha. Karena itu keduanya disimulasikan dan **bukan catatan resmi mitra**.
+
 ## Akun awal
 `owner` / `owner123` (Owner), `admin` / `admin123` (Admin IT), `petugas` / `petugas123` (Petugas/Kasir),
-`petugas2` (nonaktif, untuk uji penolakan login). Ganti kata sandi setelah dipakai sungguhan.
-Nama pada akun dan data pemasok/pembeli adalah **data contoh** yang dibuat realistis untuk pengujian dan presentasi;
-ganti dengan data asli mitra (harga, pemasok, nama pemilik) lewat menu Data Master dan Pengguna.
+`petugas2` (nonaktif, untuk uji penolakan login). Akun ini hanya untuk pengujian dan presentasi; ganti kata sandi
+sebelum dipakai sungguhan.
 
 ## Basis data
 Impor **satu berkas**: `sql/tapro_tahap2.sql` (membuat ulang database `db_tapro`: 11 tabel inti + 2 tabel pendukung
 `log_aktivitas` dan `konfigurasi`, 4 view, akun 3 peran, data master, dan data uji). ERD: `docs/ERD_TAPRO.png`.
 
-**Data demo (opsional, untuk presentasi):** setelah itu impor `sql/tapro_demo.sql`. Berkas ini mengganti data uji dengan simulasi
-90 hari terakhir (tanggal relatif terhadap hari impor): sekitar 440 penjualan, 47 pembelian bahan, 81 produksi, dua petugas
-aktif (Rina dan Ade) yang mencatat bergantian, dan stok yang konsisten. Aman diimpor ulang. **Jalankan uji otomatis pada
-database hasil `tapro_tahap2.sql` saja** (sebelum impor data demo); setelah data demo diimpor, impor ulang `tapro_tahap2.sql`
-bila ingin menjalankan tes lagi. Seluruh isinya data contoh hasil simulasi, bukan catatan resmi mitra.
+**Data demo (opsional, untuk presentasi):** setelah itu impor `sql/tapro_demo.sql`. Berkas ini mengganti data uji dengan
+transaksi simulasi 90 hari terakhir (tanggal relatif terhadap hari impor): sekitar 440 penjualan, 47 pembelian bahan,
+81 produksi, dua petugas aktif (Rina dan Ade) yang mencatat bergantian, dan stok yang konsisten. Aman diimpor ulang.
+Seluruh transaksi di berkas ini adalah data simulasi, bukan catatan resmi mitra; data master produk tetap mengacu pada
+data dari mitra.
+
+**Jalankan uji otomatis pada database hasil `tapro_tahap2.sql` saja** (sebelum impor data demo). Setelah data demo
+diimpor, impor ulang `tapro_tahap2.sql` bila ingin menjalankan tes lagi.
 
 ## Laporan JasperReports (8 laporan, menu **Laporan**)
 | No | Laporan | Jenis | Owner | Admin IT | Petugas/Kasir |
@@ -74,7 +86,7 @@ tapro/
 |-- config.properties               Pengaturan koneksi (tidak di-commit)
 |-- config.properties.example       Contoh pengaturan (di-commit)
 |-- sql/tapro_tahap2.sql            Basis data lengkap (satu berkas impor)
-|-- sql/tapro_demo.sql              Data demo 90 hari (opsional, untuk presentasi)
+|-- sql/tapro_demo.sql              Transaksi simulasi 90 hari (opsional, untuk presentasi)
 |-- docs/ERD_TAPRO.png              ERD
 `-- src/
     |-- main/java/com/tapro/
@@ -90,6 +102,9 @@ tapro/
     `-- test/java/com/tapro/        UjiFungsiMandiri (102 skenario), UjiLaporanJasper (17 skenario), UjiTampilan
 ```
 
+## Teknologi
+Java 17+, Swing (FlatLaf), MySQL 8 / MariaDB 10.x (JDBC), BCrypt (jBCrypt), JasperReports 6.20.6, Maven.
+
 ## Menjalankan
 **NetBeans (12 atau lebih baru):** *File > Open Project*, pilih folder ini (proyek Maven), tunggu dependensi diunduh,
 lalu jalankan `App.java`. **VS Code:** pasang JDK 17+ dan *Extension Pack for Java*, buka folder ini, jalankan `App.java`.
@@ -97,11 +112,12 @@ lalu jalankan `App.java`. **VS Code:** pasang JDK 17+ dan *Extension Pack for Ja
 1. Jalankan MySQL/XAMPP. Di phpMyAdmin klik ikon **Home** (level server), tab **Import**, impor `sql/tapro_tahap2.sql`.
    (Skrip menghapus dan membuat ulang database `db_tapro` beserta data ujinya.)
 2. Salin `config.properties.example` menjadi `config.properties`, lalu sesuaikan alamat, user, dan sandi MySQL.
+3. Jalankan `App.java`, lalu masuk dengan salah satu akun awal di atas.
 
 ## Uji fungsi mandiri
 Setelah mengimpor `sql/tapro_tahap2.sql`, jalankan `UjiFungsiMandiri` (102 skenario) dan `UjiLaporanJasper` (17 skenario).
-Setiap skenario dicetak LULUS atau GAGAL; pengujian membersihkan data yang dibuatnya sendiri.
-
+Setiap skenario dicetak LULUS atau GAGAL, dan baris terakhir berisi ringkasan jumlah LULUS dan GAGAL.
+Pengujian membersihkan data yang dibuatnya sendiri.
 
 ## Membuat JAR
 ```
