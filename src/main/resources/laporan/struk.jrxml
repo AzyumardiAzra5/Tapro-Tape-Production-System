@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="struk" pageWidth="226" pageHeight="600" columnWidth="210" leftMargin="8" rightMargin="8" topMargin="8" bottomMargin="8" isIgnorePagination="true">
+    <style name="dasar" isDefault="true" fontName="DejaVu Sans" fontSize="7.5" pdfFontName="DejaVu Sans" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+    <parameter name="NAMA_USAHA" class="java.lang.String"/>
+    <parameter name="ALAMAT_USAHA" class="java.lang.String"/>
+    <parameter name="TELEPON_USAHA" class="java.lang.String"/>
+    <parameter name="DICETAK_OLEH" class="java.lang.String"/>
+    <parameter name="TANGGAL_CETAK" class="java.lang.String"/>
+    <parameter name="LOGO" class="java.awt.Image"/>
+    <parameter name="NO_TRANSAKSI" class="java.lang.String"/>
+    <parameter name="TANGGAL" class="java.lang.String"/>
+    <parameter name="JAM" class="java.lang.String"/>
+    <parameter name="KASIR" class="java.lang.String"/>
+    <parameter name="PEMBELI" class="java.lang.String"/>
+    <parameter name="METODE" class="java.lang.String"/>
+    <parameter name="STATUS" class="java.lang.String"/>
+    <parameter name="TOTAL_QTY" class="java.lang.String"/>
+    <parameter name="TOTAL" class="java.lang.String"/>
+    <parameter name="LABEL_BAYAR" class="java.lang.String"/>
+    <parameter name="BAYAR" class="java.lang.String"/>
+    <parameter name="KEMBALI" class="java.lang.String"/>
+    <field name="produk" class="java.lang.String"/>
+    <field name="rincian" class="java.lang.String"/>
+    <field name="subtotal" class="java.lang.String"/>
+    <title>
+        <band height="152">
+            <image scaleImage="RetainShape" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+                <reportElement x="75" y="0" width="60" height="44"/>
+                <imageExpression><![CDATA[$P{LOGO}]]></imageExpression>
+            </image>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="47" width="210" height="14"/>
+                <textElement textAlignment="Center"><font size="9" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{NAMA_USAHA}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true" isStretchWithOverflow="true">
+                <reportElement x="0" y="62" width="210" height="22"/>
+                <textElement textAlignment="Center"><font size="6.5"/></textElement>
+                <textFieldExpression><![CDATA[$P{ALAMAT_USAHA}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="85" width="210" height="10"/>
+                <textElement textAlignment="Center"><font size="6.5"/></textElement>
+                <textFieldExpression><![CDATA[$P{TELEPON_USAHA} == null || $P{TELEPON_USAHA}.isEmpty() ? "" : "Telp. " + $P{TELEPON_USAHA}]]></textFieldExpression>
+            </textField>
+            <line><reportElement x="0" y="98" width="210" height="1"/><graphicElement><pen lineWidth="0.5" lineStyle="Dashed"/></graphicElement></line>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="103" width="105" height="11"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA[$P{TANGGAL}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="105" y="103" width="105" height="11"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$P{KASIR}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="114" width="105" height="11"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA[$P{JAM}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="105" y="114" width="105" height="11"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$P{PEMBELI}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="125" width="210" height="11"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA["No. " + $P{NO_TRANSAKSI}]]></textFieldExpression>
+            </textField>
+            <line><reportElement x="0" y="142" width="210" height="1"/><graphicElement><pen lineWidth="0.5" lineStyle="Dashed"/></graphicElement></line>
+        </band>
+    </title>
+    <detail>
+        <band height="26">
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="1" width="210" height="11"/>
+                <textElement textAlignment="Left"><font isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$V{REPORT_COUNT} + ". " + $F{produk}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="12" width="120" height="11"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA[$F{rincian}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="120" y="12" width="90" height="11"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+    <summary>
+        <band height="128">
+            <line><reportElement x="0" y="2" width="210" height="1"/><graphicElement><pen lineWidth="0.5" lineStyle="Dashed"/></graphicElement></line>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="7" width="210" height="11"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA["Total QTY : " + $P{TOTAL_QTY}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="0" y="24" width="100" height="11"/>
+                <textElement textAlignment="Left"/>
+                <text><![CDATA[Sub Total]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="100" y="24" width="110" height="11"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$P{TOTAL}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="0" y="37" width="100" height="14"/>
+                <textElement textAlignment="Left"><font size="9" isBold="true"/></textElement>
+                <text><![CDATA[Total]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="100" y="37" width="110" height="14"/>
+                <textElement textAlignment="Right"><font size="9" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{TOTAL}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="53" width="100" height="11"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA[$P{LABEL_BAYAR}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="100" y="53" width="110" height="11"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$P{BAYAR}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="0" y="64" width="100" height="11"/>
+                <textElement textAlignment="Left"/>
+                <text><![CDATA[Kembali]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="100" y="64" width="110" height="11"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$P{KEMBALI}]]></textFieldExpression>
+            </textField>
+            <line><reportElement x="0" y="82" width="210" height="1"/><graphicElement><pen lineWidth="0.5" lineStyle="Dashed"/></graphicElement></line>
+            <staticText>
+                <reportElement x="0" y="88" width="210" height="12"/>
+                <textElement textAlignment="Center"/>
+                <text><![CDATA[Terima kasih telah berbelanja]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="102" width="210" height="11"/>
+                <textElement textAlignment="Center"><font size="6.5"/></textElement>
+                <textFieldExpression><![CDATA["Status: " + $P{STATUS} + "  |  " + $P{METODE}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="113" width="210" height="11"/>
+                <textElement textAlignment="Center"><font size="6.5"/></textElement>
+                <textFieldExpression><![CDATA["Dicetak oleh " + $P{DICETAK_OLEH} + ", " + $P{TANGGAL_CETAK}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

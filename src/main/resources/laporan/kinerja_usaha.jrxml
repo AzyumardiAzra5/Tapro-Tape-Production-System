@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="kinerja_usaha" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="30" bottomMargin="30">
+    <style name="dasar" isDefault="true" fontName="DejaVu Serif" fontSize="9" pdfFontName="DejaVu Serif" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+    <style name="kepalaTabel" mode="Opaque" forecolor="#000000" backcolor="#F4CCCC" fontSize="8" isBold="true" hAlign="Center" vAlign="Middle">
+        <box leftPadding="3" rightPadding="3">
+            <pen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+    <style name="barisTabel" vAlign="Middle">
+        <box leftPadding="4" rightPadding="4">
+            <pen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+    <parameter name="NAMA_USAHA" class="java.lang.String"/>
+    <parameter name="ALAMAT_USAHA" class="java.lang.String"/>
+    <parameter name="TELEPON_USAHA" class="java.lang.String"/>
+    <parameter name="DICETAK_OLEH" class="java.lang.String"/>
+    <parameter name="TANGGAL_CETAK" class="java.lang.String"/>
+    <parameter name="PERIODE" class="java.lang.String"/>
+    <field name="indikator" class="java.lang.String"/>
+    <field name="nilaiTeks" class="java.lang.String"/>
+    <field name="nilai" class="java.math.BigDecimal"/>
+    <title>
+        <band height="82">
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="0" width="535" height="18"/>
+                <textElement textAlignment="Center"><font size="12" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[("Laporan Kinerja Usaha").toUpperCase()]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="19" width="535" height="18"/>
+                <textElement textAlignment="Center"><font size="12" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{NAMA_USAHA} == null ? "" : $P{NAMA_USAHA}.toUpperCase()]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="38" width="535" height="12" forecolor="#555555"/>
+                <textElement textAlignment="Center"><font size="7.5"/></textElement>
+                <textFieldExpression><![CDATA[$P{ALAMAT_USAHA} + ($P{TELEPON_USAHA} == null || $P{TELEPON_USAHA}.isEmpty() ? "" : "  |  Telp. " + $P{TELEPON_USAHA})]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true" isStretchWithOverflow="true">
+                <reportElement x="0" y="62" width="535" height="14"/>
+                <textElement textAlignment="Left"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA["Periode: " + $P{PERIODE}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+    <columnHeader><band height="24">
+        <staticText><reportElement style="kepalaTabel" x="0" y="0" width="28" height="24"/><textElement textAlignment="Center"/><text><![CDATA[No]]></text></staticText>
+        <staticText><reportElement style="kepalaTabel" x="28" y="0" width="347" height="24"/><textElement textAlignment="Center"/><text><![CDATA[Indikator]]></text></staticText>
+        <staticText><reportElement style="kepalaTabel" x="375" y="0" width="160" height="24"/><textElement textAlignment="Center"/><text><![CDATA[Nilai]]></text></staticText>
+    </band></columnHeader>
+    <detail><band height="18">
+        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="0" y="0" width="28" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="28" y="0" width="347" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{indikator}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="375" y="0" width="160" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{nilaiTeks}]]></textFieldExpression></textField>
+    </band></detail>
+    <pageFooter>
+        <band height="24">
+            <line><reportElement x="0" y="2" width="535" height="1" forecolor="#CCCCCC"/></line>
+            <textField><reportElement x="0" y="6" width="380" height="14" forecolor="#777777"/><textElement><font size="7.5"/></textElement>
+                <textFieldExpression><![CDATA["Dicetak oleh " + $P{DICETAK_OLEH} + " pada " + $P{TANGGAL_CETAK}]]></textFieldExpression></textField>
+            <textField><reportElement x="380" y="6" width="120" height="14" forecolor="#777777"/><textElement textAlignment="Right"><font size="7.5"/></textElement>
+                <textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER} + " dari"]]></textFieldExpression></textField>
+            <textField evaluationTime="Report"><reportElement x="503" y="6" width="32" height="14" forecolor="#777777"/><textElement textAlignment="Left"><font size="7.5"/></textElement>
+                <textFieldExpression><![CDATA[$V{PAGE_NUMBER}.toString()]]></textFieldExpression></textField>
+        </band>
+    </pageFooter>
+    <summary><band height="350">
+        <textField><reportElement x="0" y="10" width="535" height="28" forecolor="#555555"/><textElement><font size="8"/></textElement>
+            <textFieldExpression><![CDATA["Catatan: biaya produksi sudah memuat harga bahan baku yang dipakai, sehingga pembelian bahan dan biaya produksi tidak dijumlahkan menjadi laba."]]></textFieldExpression></textField>
+        <staticText><reportElement x="0" y="48" width="535" height="16"/><textElement><font size="10" isBold="true"/></textElement><text><![CDATA[Grafik Perbandingan Nilai Usaha pada Periode]]></text></staticText>
+        <barChart>
+            <chart evaluationTime="Report">
+                <reportElement x="0" y="68" width="535" height="265"/>
+                <chartTitle/><chartSubtitle/><chartLegend position="Bottom"/>
+            </chart>
+            <categoryDataset>
+                <dataset/>
+                <categorySeries>
+                    <seriesExpression><![CDATA["Nilai (Rp)"]]></seriesExpression>
+                    <categoryExpression><![CDATA[$F{indikator}]]></categoryExpression>
+                    <valueExpression><![CDATA[$F{nilai}]]></valueExpression>
+                </categorySeries>
+            </categoryDataset>
+            <barPlot isShowLabels="true">
+                <plot><seriesColor seriesOrder="0" color="#C77D7D"/></plot>
+                <itemLabel/>
+                <categoryAxisFormat><axisFormat/></categoryAxisFormat>
+                <valueAxisFormat><axisFormat/></valueAxisFormat>
+            </barPlot>
+        </barChart>
+    </band></summary>
+</jasperReport>
