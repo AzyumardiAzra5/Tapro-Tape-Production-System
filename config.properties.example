@@ -1,0 +1,6 @@
+# Salin berkas ini menjadi config.properties lalu sesuaikan.
+# Letakkan config.properties di folder yang sama dengan tapro-1.0.0.jar
+# (atau di root proyek saat dijalankan dari VS Code).
+db.url=jdbc:mysql://localhost:3306/db_tapro?useSSL=false&serverTimezone=Asia/Jakarta&allowPublicKeyRetrieval=true
+db.user=root
+db.password=

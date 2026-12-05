@@ -1,0 +1,7 @@
+target/
+*.class
+*.log
+config.properties
+.idea/
+*.iml
+nbproject/private/
