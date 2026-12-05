@@ -21,7 +21,7 @@ import javax.swing.*;
 
 /**
  * Menu Laporan: delapan laporan JasperReports. Laporan yang tampil mengikuti izin peran yang masuk (lihat auth/Izin);
- * DAO memeriksa izin yang sama saat data diminta. Setiap laporan dapat dipratinjau dan diekspor ke PDF.
+ * DAO memeriksa izin yang sama saat data diminta. Setiap laporan dapat dipratinjau dan diekspor ke PDF atau Excel (.xlsx).
  *
  * <pre>
  *  No  Laporan                       Jenis                   Owner  Admin IT  Petugas
@@ -129,8 +129,10 @@ public class PanelCetakLaporan extends JPanel implements Segarkan {
     private JComponent baris(Def d) {
         JButton btnLihat = Tema.utama(new JButton("Tampilkan"));
         JButton btnPdf = Tema.sekunder(new JButton("Ekspor PDF"));
+        JButton btnXlsx = Tema.sekunder(new JButton("Ekspor Excel"));
         btnLihat.setName("btnLihat_" + d.no());
         btnPdf.setName("btnPdf_" + d.no());
+        btnXlsx.setName("btnXlsx_" + d.no());
         btnLihat.addActionListener(e -> aman(() -> LaporanJasper.tampilkan(this, d.sumber().get())));
         btnPdf.addActionListener(e -> aman(() -> {
             DataLaporan data = d.sumber().get();
@@ -142,8 +144,19 @@ public class PanelCetakLaporan extends JPanel implements Segarkan {
                         JOptionPane.INFORMATION_MESSAGE);
             }
         }));
+        btnXlsx.addActionListener(e -> aman(() -> {
+            DataLaporan data = d.sumber().get();
+            JFileChooser fc = new JFileChooser();
+            fc.setSelectedFile(new File(data.templat() + ".xlsx"));
+            if (fc.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+                LaporanJasper.eksporXlsx(data, fc.getSelectedFile());
+                JOptionPane.showMessageDialog(this, "Excel disimpan:\n" + fc.getSelectedFile().getAbsolutePath(), "Berhasil",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+        }));
         JPanel tombol = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         tombol.setOpaque(false);
+        tombol.add(btnXlsx);
         tombol.add(btnPdf);
         tombol.add(btnLihat);
         JPanel teks = new JPanel(new GridLayout(2, 1, 0, 2));

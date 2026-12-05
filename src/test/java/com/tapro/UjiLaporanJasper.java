@@ -120,6 +120,9 @@ public class UjiLaporanJasper {
         LaporanDao da = new LaporanDao();
         cek("J-15", "L1 dan L4 dapat dibuka Admin IT (data master)", pdf(da.masterProduk(), new File(folder, "1b-master-admin.pdf"))
                 && pdf(da.stokBahan(), new File(folder, "4c-stok-admin.pdf")));
+        File xlsx = new File(folder, "1c-master-admin.xlsx");
+        LaporanJasper.eksporXlsx(da.masterProduk(), xlsx);
+        cek("J-18", "L1 Data Master Produk: Excel (.xlsx) terbentuk dan berisi data", xlsx.isFile() && xlsx.length() > 1000);
         cek("J-16", "Admin IT ditolak: L2, L3, L5, L6, L7 (tidak menyentuh data bisnis)",
                 ditolak(() -> da.penjualanPeriode(d1, d2)) && ditolak(() -> da.rekapPenjualanProduk(d1, d2)) && ditolak(() -> da.pembelianPeriode(d1, d2))
                         && ditolak(() -> da.produksiBiaya(d1, d2)) && ditolak(() -> da.kinerjaUsaha(d1, d2)));

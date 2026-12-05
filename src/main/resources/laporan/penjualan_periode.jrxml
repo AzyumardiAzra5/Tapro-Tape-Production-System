@@ -45,7 +45,7 @@
                 <textElement textAlignment="Center"><font size="7.5"/></textElement>
                 <textFieldExpression><![CDATA[$P{ALAMAT_USAHA} + ($P{TELEPON_USAHA} == null || $P{TELEPON_USAHA}.isEmpty() ? "" : "  |  Telp. " + $P{TELEPON_USAHA})]]></textFieldExpression>
             </textField>
-            <textField isBlankWhenNull="true" isStretchWithOverflow="true">
+            <textField isBlankWhenNull="true" textAdjust="StretchHeight">
                 <reportElement x="0" y="62" width="535" height="14"/>
                 <textElement textAlignment="Left"><font size="9"/></textElement>
                 <textFieldExpression><![CDATA["Periode: " + $P{PERIODE}]]></textFieldExpression>
@@ -63,14 +63,14 @@
         <staticText><reportElement style="kepalaTabel" x="455" y="0" width="80" height="24"/><textElement textAlignment="Center"/><text><![CDATA[Dicatat oleh]]></text></staticText>
     </band></columnHeader>
     <detail><band height="18">
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="0" y="0" width="24" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression></textField>
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="24" y="0" width="104" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{noTransaksi}]]></textFieldExpression></textField>
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="128" y="0" width="62" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{tanggal}]]></textFieldExpression></textField>
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="190" y="0" width="95" height="18"/><textElement textAlignment="Left"/><textFieldExpression><![CDATA[$F{pembeli}]]></textFieldExpression></textField>
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="285" y="0" width="46" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{metode}]]></textFieldExpression></textField>
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="331" y="0" width="52" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{status}]]></textFieldExpression></textField>
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="383" y="0" width="72" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{total}]]></textFieldExpression></textField>
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="455" y="0" width="80" height="18"/><textElement textAlignment="Left"/><textFieldExpression><![CDATA[$F{petugas}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="0" y="0" width="24" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="24" y="0" width="104" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{noTransaksi}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="128" y="0" width="62" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{tanggal}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="190" y="0" width="95" height="18"/><textElement textAlignment="Left"/><textFieldExpression><![CDATA[$F{pembeli}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="285" y="0" width="46" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{metode}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="331" y="0" width="52" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{status}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="383" y="0" width="72" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{total}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="455" y="0" width="80" height="18"/><textElement textAlignment="Left"/><textFieldExpression><![CDATA[$F{petugas}]]></textFieldExpression></textField>
     </band></detail>
     <pageFooter>
         <band height="24">

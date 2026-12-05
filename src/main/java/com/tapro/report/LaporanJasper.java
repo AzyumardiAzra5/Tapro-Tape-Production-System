@@ -20,6 +20,10 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRMapCollectionDataSource;
+import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
+import net.sf.jasperreports.export.SimpleExporterInput;
+import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
 import net.sf.jasperreports.swing.JRViewer;
 
 /**
@@ -68,6 +72,26 @@ public final class LaporanJasper {
             JasperExportManager.exportReportToPdfFile(isi(d), tujuan.getAbsolutePath());
         } catch (JRException e) {
             throw new DaoException("Gagal mengekspor PDF: " + e.getMessage(), e);
+        }
+    }
+
+    /** Mengekspor laporan ke berkas Excel (.xlsx). */
+    public static void eksporXlsx(DataLaporan d, File tujuan) {
+        try {
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(isi(d)));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(tujuan));
+            SimpleXlsxReportConfiguration konfigurasi = new SimpleXlsxReportConfiguration();
+            konfigurasi.setOnePagePerSheet(false);
+            konfigurasi.setDetectCellType(true);
+            konfigurasi.setRemoveEmptySpaceBetweenRows(true);
+            konfigurasi.setWhitePageBackground(false);
+            exporter.setConfiguration(konfigurasi);
+            exporter.exportReport();
+        } catch (JRException e) {
+            throw new DaoException("Gagal mengekspor Excel: " + e.getMessage(), e);
+        } catch (NoClassDefFoundError e) {
+            throw new DaoException("Pustaka Excel belum lengkap pada aplikasi ini: " + e.getMessage(), e);
         }
     }
 

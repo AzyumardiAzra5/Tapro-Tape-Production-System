@@ -35,7 +35,7 @@
                 <textElement textAlignment="Center"><font size="9" isBold="true"/></textElement>
                 <textFieldExpression><![CDATA[$P{NAMA_USAHA}]]></textFieldExpression>
             </textField>
-            <textField isBlankWhenNull="true" isStretchWithOverflow="true">
+            <textField isBlankWhenNull="true" textAdjust="StretchHeight">
                 <reportElement x="0" y="62" width="210" height="22"/>
                 <textElement textAlignment="Center"><font size="6.5"/></textElement>
                 <textFieldExpression><![CDATA[$P{ALAMAT_USAHA}]]></textFieldExpression>

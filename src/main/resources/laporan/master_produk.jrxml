@@ -41,7 +41,7 @@
                 <textElement textAlignment="Center"><font size="7.5"/></textElement>
                 <textFieldExpression><![CDATA[$P{ALAMAT_USAHA} + ($P{TELEPON_USAHA} == null || $P{TELEPON_USAHA}.isEmpty() ? "" : "  |  Telp. " + $P{TELEPON_USAHA})]]></textFieldExpression>
             </textField>
-            <textField isBlankWhenNull="true" isStretchWithOverflow="true">
+            <textField isBlankWhenNull="true" textAdjust="StretchHeight">
                 <reportElement x="0" y="62" width="535" height="14"/>
                 <textElement textAlignment="Left"><font size="9"/></textElement>
                 <textFieldExpression><![CDATA["Daftar produk, harga jual, dan stok saat ini"]]></textFieldExpression>
@@ -57,12 +57,12 @@
         <staticText><reportElement style="kepalaTabel" x="455" y="0" width="80" height="24"/><textElement textAlignment="Center"/><text><![CDATA[Status]]></text></staticText>
     </band></columnHeader>
     <detail><band height="18">
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="0" y="0" width="28" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression></textField>
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="28" y="0" width="187" height="18"/><textElement textAlignment="Left"/><textFieldExpression><![CDATA[$F{produk}]]></textFieldExpression></textField>
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="215" y="0" width="60" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{satuan}]]></textFieldExpression></textField>
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="275" y="0" width="90" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{harga}]]></textFieldExpression></textField>
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="365" y="0" width="90" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{stok}]]></textFieldExpression></textField>
-        <textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="455" y="0" width="80" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{status}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="0" y="0" width="28" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="28" y="0" width="187" height="18"/><textElement textAlignment="Left"/><textFieldExpression><![CDATA[$F{produk}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="215" y="0" width="60" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{satuan}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="275" y="0" width="90" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{harga}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="365" y="0" width="90" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{stok}]]></textFieldExpression></textField>
+        <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="barisTabel" stretchType="RelativeToTallestObject" x="455" y="0" width="80" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{status}]]></textFieldExpression></textField>
     </band></detail>
     <pageFooter>
         <band height="24">
