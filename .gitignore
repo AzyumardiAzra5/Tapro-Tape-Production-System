@@ -5,3 +5,4 @@ config.properties
 .idea/
 *.iml
 nbproject/private/
+pdf/
